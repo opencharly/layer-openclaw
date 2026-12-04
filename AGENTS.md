@@ -17,8 +17,8 @@ keeps the family's candy, image, bed and skills in one place.
   `builder:` map for the arch npm/pixi builders inside that namespace), the
   `discover:` tree, and the inline `check-openclaw-pod` bed.
 - `box/openclaw/charly.yml` — the gateway image plus its `skill:` entity.
-- `candy/openclaw/charly.yml` + `package.json` + `openclaw.service` — the gateway
-  layer (the npm pin, the service it runs, and the host systemd unit reference)
+- `candy/openclaw/charly.yml` + `package.json` — the gateway
+  layer (the npm pin and the service it runs)
   plus its `skill:` entity.
 - `.github/workflows/tag-on-merge.yml` — the org tag-on-merge caller (CalVer tag +
   `CHANGELOG/` on merge). Present from the repo's first commit on purpose: a repo
