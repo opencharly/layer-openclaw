@@ -16,11 +16,12 @@ openclaw:
         require:
             - '@github.com/opencharly/layer-nodejs:v2026.272.0322'
             - '@github.com/opencharly/layer-socat:v2026.272.0422'
-            - '@github.com/opencharly/layer-supervisord:v2026.271.1817'
+            - '@github.com/opencharly/layer-supervisord:v2026.314.0710'
         env:
             NODE_ENV: "production"
-        port:
-            - 18789
+        provide:
+            endpoint:
+                port-18789: {port: 18789}
         port_relay:
             - 18789
         volume:
@@ -69,7 +70,6 @@ openclaw:
               addr:
                 addr: 127.0.0.1:${HOST_PORT:18789}
                 reachable: true
-
 openclaw-layer-skill:
     skill:
         name: openclaw-layer
