@@ -17,13 +17,11 @@ keeps the family's candy, image, bed and skills in one place.
   `builder:` map for the arch npm/pixi builders inside that namespace), the
   `discover:` tree, and the inline `check-openclaw-pod` bed.
 - `box/openclaw/charly.yml` — the gateway image plus its `skill:` entity.
-- `candy/openclaw/charly.yml` + `package.json` + `openclaw.service` — the gateway
-  layer (the npm pin, the service it runs, and the host systemd unit reference)
+- `candy/openclaw/charly.yml` + `package.json` — the gateway
+  layer (the npm pin and the service it runs)
   plus its `skill:` entity.
-- `.github/workflows/tag-on-merge.yml` — the org tag-on-merge caller (CalVer tag +
-  `CHANGELOG/` on merge). Present from the repo's first commit on purpose: a repo
+- `.github/workflows/tag-on-merge.yml` — the org tag-on-merge caller (the CalVer tag at every merge commit). Present from the repo's first commit on purpose: a repo
   without it merges but never gets a tag.
-- `CHANGELOG/` — per-CalVer history, written at merge time.
 - `README.md` — user overview only; never agent guidance.
 
 ## Load these skills first (R0)
@@ -81,8 +79,8 @@ keeps the family's candy, image, bed and skills in one place.
   PASS. Direct pushes to `main` are blocked, and `main` itself is created by the
   org's `bootstrap-repo-main` workflow (the ruleset's `creation` rule denies every
   operator path).
-- History lives in `CHANGELOG/` (written by `tag-on-merge` at merge time); the PR
-  body IS the changelog.
+- History is `git log`: one squash commit per PR, whose message is the PR title and
+  body, at its CalVer tag.
 - The authoritative rulebook is the umbrella `AGENTS.md` in
   `opencharly/opencharly` and `charly/AGENTS.md` in the charly repo. Do not
   restate its rules here.
