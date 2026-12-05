@@ -9,7 +9,7 @@ openclaw:
         base: cachyos.cachyos
         candy:
             - openclaw
-            - '@github.com/opencharly/plugin-openclaw/candy/plugin-openclaw:v2026.293.0358'
+            - '@github.com/opencharly/plugin-openclaw/candy/plugin-openclaw:v2026.336.2326'
 
 openclaw-skill:
     skill:
