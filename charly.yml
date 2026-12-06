@@ -17,40 +17,21 @@ repo: github.com/opencharly/layer-openclaw
 default:
     image_registry: ghcr.io/opencharly
 import:
-    # The CachyOS base. Three constraints hold this pin where it is, and the pin is the
-    # NEWEST tag that satisfies all three:
+    # The CachyOS base. The pin holds only while the base has three properties, and
+    # v2026.336.2133 has all three; a forward move re-checks them on the new tag.
     #
-    # 1. FLOOR — no retired openclaw pins in the base's refs list (distro-cachyos
-    #    v2026.281.1001 dropped them). Those pins kept pod-openclaw's `openclaw` candy inside
-    #    this project's closure, and a remote candy of that name shadows this repo's local
-    #    one: the resolver fails closed with `local candy "openclaw" shadows remote candy
-    #    "github.com/opencharly/pod-openclaw"`. An earlier tag reproduces that error.
+    # 1. FLOOR — the base's refs list carries no `pod-openclaw` `openclaw` pin. Such a pin
+    #    puts a remote candy of this repo's own name inside this project's closure, and the
+    #    resolver fails closed with `local candy "openclaw" shadows remote candy …`.
+    # 2. RESOLVABILITY — the base's `box/crabbox-e2e` pins a `pod-crabbox` release that
+    #    exists, so resolving this project's closure succeeds.
+    # 3. LOADABILITY AND BUILDABILITY — the base loads under the charly the umbrella pins and
+    #    supplies the builders this repo's boxes name. The `npm` builder this box takes
+    #    resolves through the base's `arch` import; a base without it fails the image build
+    #    with `candy "openclaw" builder "npm"`.
     #
-    # 2. RESOLVABILITY — the base's `box/crabbox-e2e` must pin a pod-crabbox release that
-    #    still exists. v2026.281.1001 pinned `pod-crabbox:v2026.274.0652`, which does not, so
-    #    resolving this project's closure failed there and took the org's marketplace corpus
-    #    regeneration with it (opencharly/marketplace#613). distro-cachyos v2026.293.1743
-    #    replaced that pin; every later tag carries the replacement.
-    #
-    # 3. LOADABILITY AND BUILDABILITY — the base's own imports must be new enough that this
-    #    project LOADS under the charly binary the umbrella pins, and that the image built
-    #    on it installs its skill bodies. At v2026.318.1213 both failed: the loader refused
-    #    `cachyos.arch.check-arch-vm` (a deploy-level bed member with no `host:`), and the
-    #    build died on the retired `COPY --from=<carrier> .agents/skills`. distro-cachyos
-    #    v2026.325.1412 (opencharly/distro-cachyos#221) advanced its own `arch`/`podcdi`
-    #    imports and satisfied this, but it predates the build-vocabulary cutover: its
-    #    `box/charly-selftest/charly.yml` still carried `build: [pac, aur]`, and since
-    #    opencharly/spec#420 `aur` is a BUILDER, never a build format, so `charly box
-    #    validate` refuses the imported namespace (opencharly/layer-openclaw#14).
-    #    v2026.327.0134 (opencharly/distro-cachyos#232) takes `aur` out of the boxes'
-    #    `build:` lists and imports distro-arch v2026.326.1455 / pod-cdi v2026.326.1530.
-    #
-    # v2026.336.2133 is the current tag meeting all three, re-checked on it rather than
-    # assumed: (1) its refs carry no retired openclaw pin, (2) its `box/crabbox-e2e` pins a
-    # pod-crabbox release that exists, and (3) it supplies the `npm` builder this box names —
-    # at v2026.327.0134 the build dies with `candy "openclaw" builder "npm"` because the
-    # imported arch stack has no such builder (opencharly/layer-openclaw#14). Moving the pin
-    # forward means re-checking 1-3 on the new tag, not just that it exists.
+    # The base also owns its own vocabulary: its boxes' `build:` lists name build formats,
+    # never builders (`aur` is a builder), or `charly box validate` refuses the namespace.
     - cachyos: '@github.com/opencharly/distro-cachyos:v2026.336.2133'
 discover:
     - path: candy
@@ -109,10 +90,9 @@ check-openclaw-pod:
               retry_interval: 5s
               context:
                 - runtime
-            # This gateway runs unconfigured (#18 wires the CDI pods' providers), so the step
-            # asserts no ids: it proves the `providers` method dispatches live and reads an
-            # UNSET models.providers (the CLI's exit-1 "valid but unset" reply) as the empty
-            # set, rather than failing.
+            # This gateway runs unconfigured, so the step asserts no ids: it proves the
+            # `providers` method dispatches live and reads an UNSET models.providers (the
+            # CLI's exit-1 "valid but unset" reply) as the empty set, rather than failing.
             - check: the openclaw verb lists the gateway's configured model providers via the in-venue CLI
               id: openclaw-verb-providers
               openclaw:
