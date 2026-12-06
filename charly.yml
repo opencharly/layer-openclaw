@@ -14,18 +14,8 @@
 #  distro-cachyos reaches `arch` — one-directional, and the import is what makes
 #  this repo validate and build on its own (a family repo cannot skip it).
 repo: github.com/opencharly/layer-openclaw
-defaults:
-    platform:
-        - linux/amd64
-    tag: auto
-    registry: ghcr.io/opencharly
-    build:
-        - pac
-    # The base is CachyOS, so the builders come from the arch stack INSIDE the
-    # cachyos namespace — the nested form is the one that resolves.
-    builder:
-        npm: cachyos.arch.arch-builder
-        pixi: cachyos.arch.arch-builder
+default:
+    image_registry: ghcr.io/opencharly
 import:
     # The CachyOS base. Three constraints hold this pin where it is, and the pin is the
     # NEWEST tag that satisfies all three:
@@ -127,7 +117,6 @@ check-openclaw-pod:
               retry_interval: 5s
               context:
                 - runtime
-
 # ---------------------------------------------------------------------------
 # The verb/schema skills this repo's own candy owns — routing only.
 #
@@ -143,9 +132,9 @@ check-openclaw-pod:
 # generated marketplace corpus.
 # ---------------------------------------------------------------------------
 openclaw-deploy-skill:
-  skill:
-    name: openclaw-deploy
-    family: automation
-    owner: openclaw
-    triggers:
-      - "OpenClaw gateway / the OpenClaw family's candies / model auth / browser integration / channel setup"
+    skill:
+        name: openclaw-deploy
+        family: automation
+        owner: openclaw
+        triggers:
+            - "OpenClaw gateway / the OpenClaw family's candies / model auth / browser integration / channel setup"

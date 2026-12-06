@@ -7,10 +7,14 @@ openclaw:
         # bundle; a consumer that wants those composes the candies it needs.
         enabled: true
         base: cachyos.cachyos
+        platform:
+            - linux/amd64
+        builder:
+            npm: cachyos.arch.arch-builder
+            pixi: cachyos.arch.arch-builder
         candy:
             - openclaw
             - '@github.com/opencharly/plugin-openclaw/candy/plugin-openclaw:v2026.338.0751'
-
 openclaw-skill:
     skill:
         name: openclaw
