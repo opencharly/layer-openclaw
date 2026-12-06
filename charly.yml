@@ -14,7 +14,7 @@
 #  distro-cachyos reaches `arch` — one-directional, and the import is what makes
 #  this repo validate and build on its own (a family repo cannot skip it).
 repo: github.com/opencharly/layer-openclaw
-defaults:
+default:
     platform:
         - linux/amd64
     tag: auto

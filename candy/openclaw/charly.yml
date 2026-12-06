@@ -19,10 +19,12 @@ openclaw:
             - '@github.com/opencharly/layer-supervisord:v2026.271.1817'
         env:
             NODE_ENV: "production"
-        port:
-            - 18789
-        port_relay:
-            - 18789
+        provide:
+            endpoint:
+                web:
+                    port: 18789
+                    transport: tcp
+                    protocol: http
         volume:
             - name: data
               path: "~/.openclaw"
