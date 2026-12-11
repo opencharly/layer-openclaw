@@ -101,6 +101,8 @@ check-openclaw-pod:
               retry_interval: 5s
               context:
                 - runtime
+        publish:
+            default: {}
 # ---------------------------------------------------------------------------
 # The verb/schema skills this repo's own candy owns — routing only.
 #
