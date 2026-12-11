@@ -24,9 +24,8 @@ openclaw:
                 port-18789: {port: 18789}
         port_relay:
             - 18789
-        volume:
-            - name: data
-              path: "~/.openclaw"
+        mount:
+            data: {path: ~/.openclaw}
         alias:
             - name: openclaw
               command: openclaw
