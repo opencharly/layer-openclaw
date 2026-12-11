@@ -16,6 +16,9 @@
 repo: github.com/opencharly/layer-openclaw
 default:
     image_registry: ghcr.io/opencharly
+    # Every deployment of this project publishes the endpoints its candies provide (D-PUB-1).
+    publish:
+        default: {}
 import:
     # The CachyOS base. The pin holds only while the base has three properties, and
     # v2026.336.2133 has all three; a forward move re-checks them on the new tag.
@@ -101,8 +104,6 @@ check-openclaw-pod:
               retry_interval: 5s
               context:
                 - runtime
-        publish:
-            default: {}
 # ---------------------------------------------------------------------------
 # The verb/schema skills this repo's own candy owns — routing only.
 #
