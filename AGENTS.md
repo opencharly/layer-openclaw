@@ -58,8 +58,9 @@ keeps the family's candy, image, bed and skills in one place.
 - The npm pin lives in `package.json` and is asserted in the candy's plan; the
   engine-range check asserts the runtime the package requires. Keep the three in
   step when the pin moves.
-- The gateway binds loopback and socat relays it (`port_relay: 18789`); the
-  `port:` field, the `port_relay:` field and the service exec stay in step.
+- The gateway binds loopback and the `openclaw-relay` service relays it with
+  `relay-wrapper` from the `socat` candy; the endpoint's port and both service
+  execs stay in step.
 - The `data` volume at `~/.openclaw` is the persistent store (the gateway's own
   config, agents and sessions live there); keep the service exec and the volume
   path in step.
