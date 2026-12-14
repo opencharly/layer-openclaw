@@ -22,8 +22,6 @@ openclaw:
         provide:
             endpoint:
                 port-18789: {port: 18789}
-        port_relay:
-            - 18789
         mount:
             data: {path: ~/.openclaw}
         alias:
@@ -32,6 +30,12 @@ openclaw:
         service:
             - name: openclaw
               exec: "%(ENV_HOME)s/.npm-global/bin/openclaw gateway --port 18789 --allow-unconfigured --bind loopback"
+              restart: always
+              enable: true
+              scope: system
+            # The gateway binds loopback only; this relays it to the container interface.
+            - name: openclaw-relay
+              exec: /usr/local/bin/relay-wrapper 18789
               restart: always
               enable: true
               scope: system
@@ -61,6 +65,12 @@ openclaw:
                 - runtime
               service:
                 service: openclaw
+                running: true
+            - check: the loopback relay runs as a supervised service
+              context:
+                - runtime
+              service:
+                service: openclaw-relay
                 running: true
             - check: the running gateway accepts a TCP connection on its published port 18789
               timeout: 5s
